@@ -21,22 +21,23 @@
   <header class="navbar" id="navbar">
     <a class="brand" href="#home">Marzia<span>.</span></a>
 
-    <nav class="nav-links" aria-label="Primary navigation">
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#services">Services</a>
       <a href="#skills">Skills</a>
+      
     </nav>
 
-    <a class="nav-cta" href="#contact">Let's Talk ↗</a>
+    <a class="nav-cta nav-cta-desktop" href="#contact">Let's Talk ↗</a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span>
     </button>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true"></div>
+  <div class="nav-overlay" id="navOverlay"></div>
 
   <main>
 
@@ -300,10 +301,52 @@
       </div>
     </section>
 
-    <!-- CORE SERVICES -->
-    <section class="services2" id="core-services">
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label">04 — Services</div>
+          <h2>How I can help<br><em>your next idea.</em></h2>
+        </div>
 
-  <div class="core-services-header-cream">
+        <div class="service-list">
+
+          <article class="service reveal">
+            <div class="service-no">01</div>
+            <div>
+              <h3>UI/UX Design</h3>
+              <p>Clean, intuitive interfaces focused on usability, visual hierarchy, consistency, and user-centered thinking.</p>
+            </div>
+          </article>
+
+          <article class="service reveal delay-1">
+            <div class="service-no">02</div>
+            <div>
+              <h3>Front-End Development</h3>
+              <p>Modern responsive websites using semantic HTML, organized CSS, JavaScript, and maintainable structure.</p>
+            </div>
+          </article>
+
+          <article class="service reveal delay-2">
+            <div class="service-no">03</div>
+            <div>
+              <h3>Responsive Web Design</h3>
+              <p>Interfaces that adapt naturally across desktop, tablet, and mobile screen sizes with a mobile-first mindset.</p>
+            </div>
+          </article>
+
+          <article class="service reveal delay-3">
+            <div class="service-no">04</div>
+            <div>
+              <h3>Landing Pages</h3>
+              <p>Focused landing pages with strong hierarchy, clear calls to action, readable content, and polished visual design.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+       <div class="core-services-header-cream">
   <span class="eyebrow">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
     Core Services
@@ -357,50 +400,16 @@
 
         <!-- ================= UI/UX DESIGN ================= -->
 
-        <article class="services2-card services2-uiux">
-
+        <div class="services2-card services2-uiux">
             <h2>UI/UX Design</h2>
-
             <p>
-                Thoughtful interfaces designed
-                around people and their needs.
+                Thoughtful interfaces designed around
+                people and their needs.
             </p>
-
-            <div class="services2-ui-preview">
-
-                <div class="services2-cylinder c1"></div>
-                <div class="services2-cylinder c2"></div>
-                <div class="services2-cylinder c3"></div>
-                <div class="services2-cylinder c4"></div>
-                <div class="services2-cylinder c5"></div>
-
-                <div class="services2-phone">
-
-                    <div class="services2-phone-notch"></div>
-
-                    <div class="services2-phone-content">
-
-                        <div class="services2-phone-logo">
-                            ✦
-                        </div>
-
-                        <div class="services2-phone-lines">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <span class="services2-ball ball1"></span>
-                <span class="services2-ball ball2"></span>
-
+            <div class="services2-uiux-image">
+                <img src="images/UiUX.png" alt="UI/UX Design Project">
             </div>
-
-        </article>
-
+        </div>
 
         <!-- ================= WEB EXPERIENCE ================= -->
 
@@ -452,35 +461,243 @@
 
         <!-- ================= DEVELOPMENT ================= -->
 
-        <article class="services2-card services2-development">
+        <div class="services2-card services2-dev">
 
-            <h2>Development</h2>
+    <!-- Title -->
+    <h2 class="services2-dev-title">
+        Development
+    </h2>
 
-            <p>
-                Fast, responsive and accessible
-                front-end experiences.
-            </p>
+    <!-- Description -->
+    <p class="services2-dev-desc">
+        We create logos that impress<br>
+        and communicate values.
+    </p>
 
-            <div class="services2-dev-phone">
-                <div class="dev-phone-notch"></div>
-                <div class="dev-phone-screen">
-                    <img src="images/image_5939269.png" alt="Mentor Cards mobile project screenshot" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(180deg,#fff,#e1e7da)'; this.remove();">
-                </div>
-            </div>
 
-            <div class="services2-dev-icons">
+    <!-- Soft blue glow -->
+    <div style="
+        position: absolute;
+        width: 330px;
+        height: 150px;
+        left: 50%;
+        bottom: -115px;
+        transform: translateX(-50%);
+        background: #5d7131;
+        border-radius: 50% 50% 0 0;
+        filter: blur(18px);
+        opacity: 0.45;
+    "></div>
 
-                <span class="dev1">JS</span>
 
-                <span class="dev2">Fi</span>
+    <!-- Figma -->
+    <div style="
+        position: absolute;
+        left: -12px;
+        bottom: 52px;
+        width: 44px;
+        height: 44px;
+        background: #080808;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(0,0,0,.18);
+        animation: floatFigma 3.2s ease-in-out infinite;
+        z-index: 4;
+    ">
+        <img 
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+            style="width: 25px; height: 25px;"
+            alt="Figma"
+        >
+    </div>
 
-                <span class="dev4">Cs</span>
 
-                <span class="dev5">Gh</span>
+    <!-- HTML -->
+    <div style="
+        position: absolute;
+        left: 20%;
+        bottom: 88px;
+        width: 44px;
+        height: 44px;
+        background: #080808;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(0,0,0,.18);
+        animation: floatHTML 3.6s ease-in-out infinite;
+        z-index: 4;
+    ">
+        <img 
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+            style="width: 25px; height: 25px;"
+            alt="HTML5"
+        >
+    </div>
 
-            </div>
 
-        </article>
+    <!-- CSS -->
+    <div style="
+        position: absolute;
+        left: 42%;
+        bottom: 112px;
+        width: 44px;
+        height: 44px;
+        background: #080808;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(0,0,0,.18);
+        animation: floatCSS 3.1s ease-in-out infinite;
+        z-index: 4;
+    ">
+        <img 
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+            style="width: 25px; height: 25px;"
+            alt="CSS3"
+        >
+    </div>
+
+
+    <!-- JavaScript -->
+    <div style="
+        position: absolute;
+        right: 20%;
+        bottom: 88px;
+        width: 44px;
+        height: 44px;
+        background: #080808;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(0,0,0,.18);
+        animation: floatJS 3.4s ease-in-out infinite;
+        z-index: 4;
+    ">
+        <img 
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+            style="width: 25px; height: 25px;"
+            alt="JavaScript"
+        >
+    </div>
+
+
+    <!-- Framer -->
+    <div style="
+        position: absolute;
+        right: 4%;
+        bottom: 58px;
+        width: 44px;
+        height: 44px;
+        background: #f5f9f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(0,0,0,.18);
+        animation: floatFramer 3.8s ease-in-out infinite;
+        z-index: 4;
+    ">
+        <img 
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg"
+            style="width: 25px; height: 25px;"
+            alt="Framer"
+        >
+    </div>
+
+
+    <!-- GitHub -->
+    <div style="
+        position: absolute;
+        left: 64%;
+        bottom: 42px;
+        width: 44px;
+        height: 44px;
+        background: #080808;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(0,0,0,.18);
+        animation: floatGitHub 3.5s ease-in-out infinite;
+        z-index: 4;
+    ">
+        <img 
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+            style="
+                width: 25px;
+                height: 25px;
+                filter: invert(1);
+            "
+            alt="GitHub"
+        >
+    </div>
+
+
+    <!-- Animations -->
+    <style>
+
+        @keyframes floatFigma {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(3deg);
+            }
+        }
+
+        @keyframes floatHTML {
+            0%, 100% {
+                transform: translateY(0) rotate(2deg);
+            }
+            50% {
+                transform: translateY(-13px) rotate(-3deg);
+            }
+        }
+
+        @keyframes floatCSS {
+            0%, 100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-9px) rotate(4deg);
+            }
+        }
+
+        @keyframes floatJS {
+            0%, 100% {
+                transform: translateY(0) rotate(3deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(-3deg);
+            }
+        }
+
+        @keyframes floatFramer {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+            50% {
+                transform: translateY(-9px) rotate(3deg);
+            }
+        }
+
+        @keyframes floatGitHub {
+            0%, 100% {
+                transform: translateY(0) rotate(2deg);
+            }
+            50% {
+                transform: translateY(-11px) rotate(-2deg);
+            }
+        }
+
+    </style>
+
+</div>
 
 
         <!-- ================= IMPACT / CTA ================= -->
@@ -532,53 +749,6 @@
 </article>
 
     </div>
-
-</section>
-
-    <!-- SERVICES -->
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-label">04 — Services</div>
-          <h2>How I can help<br><em>your next idea.</em></h2>
-        </div>
-
-        <div class="service-list">
-
-          <article class="service reveal">
-            <div class="service-no">01</div>
-            <div>
-              <h3>UI/UX Design</h3>
-              <p>Clean, intuitive interfaces focused on usability, visual hierarchy, consistency, and user-centered thinking.</p>
-            </div>
-          </article>
-
-          <article class="service reveal delay-1">
-            <div class="service-no">02</div>
-            <div>
-              <h3>Front-End Development</h3>
-              <p>Modern responsive websites using semantic HTML, organized CSS, JavaScript, and maintainable structure.</p>
-            </div>
-          </article>
-
-          <article class="service reveal delay-2">
-            <div class="service-no">03</div>
-            <div>
-              <h3>Responsive Web Design</h3>
-              <p>Interfaces that adapt naturally across desktop, tablet, and mobile screen sizes with a mobile-first mindset.</p>
-            </div>
-          </article>
-
-          <article class="service reveal delay-3">
-            <div class="service-no">04</div>
-            <div>
-              <h3>Landing Pages</h3>
-              <p>Focused landing pages with strong hierarchy, clear calls to action, readable content, and polished visual design.</p>
-            </div>
-          </article>
-
-        </div>
-      </div>
     </section>
 
     <!-- SKILLS -->
@@ -595,7 +765,7 @@
           <article class="tool-card reveal">
             <div class="tool-top">
               <div class="tool-icon" aria-hidden="true">
-                <img src="https://cdn.simpleicons.org/figma" alt="" loading="lazy">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" loading="lazy">
               </div>
               <div class="tool-info">
                 <h3>Figma</h3>
@@ -635,7 +805,7 @@
           <article class="tool-card reveal delay-2">
             <div class="tool-top">
               <div class="tool-icon" aria-hidden="true">
-                <img src="data:image/png;base64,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" alt="" loading="lazy">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" loading="lazy">
               </div>
               <div class="tool-info">
                 <h3>CSS</h3>
@@ -655,7 +825,7 @@
           <article class="tool-card reveal">
             <div class="tool-top">
               <div class="tool-icon" aria-hidden="true">
-                <img src="https://cdn.simpleicons.org/javascript" alt="" loading="lazy">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy">
               </div>
               <div class="tool-info">
                 <h3>JavaScript</h3>
@@ -675,7 +845,7 @@
           <article class="tool-card reveal delay-1">
             <div class="tool-top">
               <div class="tool-icon" aria-hidden="true">
-                <img src="https://cdn.simpleicons.org/framer" alt="" loading="lazy">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg" alt="" loading="lazy">
               </div>
               <div class="tool-info">
                 <h3>Framer</h3>

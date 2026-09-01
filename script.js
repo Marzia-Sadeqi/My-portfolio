@@ -165,42 +165,48 @@
       }, 2200);
     });
 
-    // Mobile navigation
+    // Mobile navigation — clean, class-based dropdown (no inline style hacks)
     const menuToggle = document.getElementById("menuToggle");
-    const navLinksContainer = document.querySelector(".nav-links");
+    const navLinksContainer = document.getElementById("navLinks");
+    const navOverlay = document.getElementById("navOverlay");
+
+    function closeMenu() {
+      menuToggle.setAttribute("aria-expanded", "false");
+      navLinksContainer.classList.remove("open");
+      navOverlay.classList.remove("visible");
+      document.body.classList.remove("menu-open");
+    }
+
+    function openMenu() {
+      menuToggle.setAttribute("aria-expanded", "true");
+      navLinksContainer.classList.add("open");
+      navOverlay.classList.add("visible");
+      document.body.classList.add("menu-open");
+    }
 
     menuToggle.addEventListener("click", () => {
-      const open = menuToggle.getAttribute("aria-expanded") === "true";
-
-      menuToggle.setAttribute("aria-expanded", String(!open));
-      document.body.classList.toggle("menu-open", !open);
-
-      if (!open) {
-        navLinksContainer.style.display = "flex";
-        navLinksContainer.style.position = "fixed";
-        navLinksContainer.style.top = "85px";
-        navLinksContainer.style.left = "9px";
-        navLinksContainer.style.right = "9px";
-        navLinksContainer.style.padding = "12px";
-        navLinksContainer.style.flexDirection = "column";
-        navLinksContainer.style.alignItems = "stretch";
-        navLinksContainer.style.background = "rgba(255,255,255,.98)";
-        navLinksContainer.style.border = "1px solid var(--line)";
-        navLinksContainer.style.borderRadius = "20px";
-        navLinksContainer.style.boxShadow = "0 18px 50px rgba(17,19,16,.1)";
-      } else {
-        navLinksContainer.removeAttribute("style");
-      }
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      isOpen ? closeMenu() : openMenu();
     });
 
+    // Close when a nav link is clicked
     navLinksContainer.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        if (window.innerWidth <= 950) {
-          menuToggle.setAttribute("aria-expanded", "false");
-          document.body.classList.remove("menu-open");
-          navLinksContainer.removeAttribute("style");
-        }
-      });
+      link.addEventListener("click", closeMenu);
+    });
+
+    // Close when tapping outside the menu
+    navOverlay.addEventListener("click", closeMenu);
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    // Close automatically if the viewport is resized back to desktop width
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 950 && menuToggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+      }
     });
 
     
